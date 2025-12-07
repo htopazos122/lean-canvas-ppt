@@ -7,88 +7,277 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans JP', sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
   color: #333;
+  padding: 2rem 1rem;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 2rem;
 }
 
 h1 {
   color: white;
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 700;
   margin-bottom: 2rem;
   text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.form-grid {
+/* Lean Canvas Grid Layout */
+.lean-canvas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  min-height: 600px;
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-label {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #4a5568;
-}
-
-textarea {
-  padding: 0.75rem;
+.canvas-box {
+  background: white;
   border: 2px solid #e2e8f0;
   border-radius: 8px;
-  font-size: 1rem;
-  font-family: inherit;
-  resize: vertical;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
   transition: all 0.3s;
 }
 
-textarea:focus {
-  outline: none;
+.canvas-box:hover {
   border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
 }
 
-button {
+.canvas-box label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.canvas-box textarea {
+  flex: 1;
+  border: none;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: none;
+  background: transparent;
+  color: #2d3748;
+}
+
+.canvas-box textarea:focus {
+  outline: none;
+}
+
+.canvas-box textarea::placeholder {
+  color: #cbd5e0;
+  font-size: 0.85rem;
+}
+
+/* Grid positioning for Lean Canvas layout */
+.canvas-problem {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  border-color: #f56565;
+}
+
+.canvas-problem label {
+  color: #f56565;
+}
+
+.canvas-solution {
+  grid-column: 2;
+  grid-row: 1 / 2;
+  border-color: #48bb78;
+}
+
+.canvas-solution label {
+  color: #48bb78;
+}
+
+.canvas-uvp {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+}
+
+.canvas-uvp label {
+  color: #667eea;
+  font-size: 1rem;
+}
+
+.canvas-advantage {
+  grid-column: 4;
+  grid-row: 1 / 2;
+  border-color: #ed8936;
+}
+
+.canvas-advantage label {
+  color: #ed8936;
+}
+
+.canvas-segments {
+  grid-column: 5;
+  grid-row: 1 / 3;
+  border-color: #4299e1;
+}
+
+.canvas-segments label {
+  color: #4299e1;
+}
+
+.canvas-metrics {
+  grid-column: 2;
+  grid-row: 2 / 3;
+  border-color: #38b2ac;
+}
+
+.canvas-metrics label {
+  color: #38b2ac;
+}
+
+.canvas-channels {
+  grid-column: 4;
+  grid-row: 2 / 3;
+  border-color: #9f7aea;
+}
+
+.canvas-channels label {
+  color: #9f7aea;
+}
+
+.canvas-cost {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+  border-color: #ecc94b;
+}
+
+.canvas-cost label {
+  color: #d69e2e;
+}
+
+.canvas-revenue {
+  grid-column: 3 / 6;
+  grid-row: 3 / 4;
+  border-color: #f687b3;
+}
+
+.canvas-revenue label {
+  color: #d53f8c;
+}
+
+/* Generate Button */
+.generate-btn {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
+  padding: 1.25rem 3rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s;
-  width: 100%;
-  margin-top: 1rem;
+  margin: 2rem auto;
+  display: block;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+.generate-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
 }
 
-button:disabled {
+.generate-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .lean-canvas {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    min-height: auto;
+  }
+
+  .canvas-problem {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .canvas-solution {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .canvas-uvp {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .canvas-advantage {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .canvas-segments {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .canvas-metrics {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .canvas-channels {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .canvas-cost {
+    grid-column: 1 / 3;
+    grid-row: 4;
+  }
+
+  .canvas-revenue {
+    grid-column: 1 / 4;
+    grid-row: 5;
+  }
+}
+
+@media (max-width: 768px) {
+  .lean-canvas {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .canvas-box {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    min-height: 120px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .generate-btn {
+    width: 100%;
+    font-size: 1.1rem;
+  }
 }
